@@ -35,3 +35,17 @@ describe("CSV export", () => {
     assert.equal(tasksToCsv([task("bad\u0007bell")]), "title,box,done");
   });
 });
+
+it("preserves Unicode titles in both visible and all-column exports", () => {
+  const text = 'Réviser 中文, “plan” 👩‍💻';
+  const items = [task("Plain", { id: "plain" }), task(text, { id: "unicode" })];
+  assert.deepEqual(tasksToCsv(items).split("\r\n").slice(1), ["Plain,Today,false", `"${text}",Today,false`]);
+  const rows = tasksToCsv(items, "all").split("\r\n").slice(1);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[1], `unicode,"${text}",Today,,false,2026-12-01T10:00:00.000Z,`);
+});
+
+it("still excludes C0, DEL and C1 control characters", () => {
+  const items = ["\u0007", "\u007F", "\u0085"].map((control) => task(`bad${control}title`));
+  assert.equal(tasksToCsv(items), "title,box,done");
+});
