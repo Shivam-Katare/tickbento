@@ -13,10 +13,10 @@ export function csvField(value: unknown): string {
 
 /**
  * Spreadsheet apps choke on control characters, so rows with them are left out of the export.
- * TODO: this check also rejects emoji; see the open "CSV export silently drops rows" issue.
+ * Keep printable Unicode (including emoji) in task titles.
  */
 function isExportable(task: Task): boolean {
-  return /^[\x20-\x7E]*$/.test(task.title);
+  return !/\p{Cc}/u.test(task.title);
 }
 
 export function tasksToCsv(tasks: readonly Task[], columns: ExportColumns = "visible"): string {
