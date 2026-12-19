@@ -1,0 +1,23 @@
+name: Feedback or bug report
+description: Tell us what's broken, confusing or missing in Tickbento.
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping us improve Tickbento. One report per problem, please.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: account-email
+    attributes:
+      label: Account email
+      description: The email you sign in with, so we can look at your workspace. Leave empty if you'd rather not share it.
+      placeholder: you@company.com
+    validations:
+      required: false
